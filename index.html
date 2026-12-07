@@ -114,6 +114,17 @@
   .tags{display:flex;flex-wrap:wrap;gap:6px}
   .tags span{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--tag)}
 
+  /* Panel Pide aquí */
+  .order{margin-top:30px;scroll-margin-top:70px;background:var(--honey);color:#fff;border-radius:9px;padding:24px 22px;box-shadow:0 10px 26px -16px var(--shadow)}
+  .order h2{font-size:34px;font-weight:700;line-height:1;display:flex;align-items:baseline;gap:10px}
+  .order h2 .jp{font-family:'Noto Sans JP',sans-serif;font-size:12px;font-weight:400;opacity:.8;letter-spacing:1px}
+  .order p{font-size:15px;margin-top:8px;opacity:.95}
+  .wa-btn{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:18px;min-height:52px;padding:12px 18px;border-radius:999px;background:#fff;color:#C23000;font-size:17px;font-weight:600;text-decoration:none;transition:transform .15s}
+  .wa-btn:active{transform:scale(.97)}
+  .wa-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .wa-btn svg{width:22px;height:22px;flex:none}
+  .order .tel{display:block;text-align:center;margin-top:12px;font-size:14px;opacity:.9}
+  .order .tel a{color:#fff;font-weight:600}
   footer{text-align:center;margin-top:40px;font-size:13px;opacity:.6}
   footer img{display:block;margin:0 auto 8px;object-fit:cover;object-position:left;width:30px;height:30px}
 
@@ -231,6 +242,7 @@
       <li><a href="#cortos">Cortos</a></li>
       <li><a href="#especiales">Especiales</a></li>
       <li><a href="#extras">Extras</a></li>
+      <li><a href="#pedir">Pide aquí</a></li>
     </ul>
   </nav>
 
@@ -324,6 +336,16 @@
         <span>Miel de agave</span><span>Caramelo sin azúcar</span><span>Stevia</span>
       </div>
     </div>
+  </section>
+
+  <section id="pedir" class="order reveal">
+    <h2>Pide aquí <span class="jp">ご注文</span></h2>
+    <p>Mándanos tu pedido por WhatsApp.</p>
+    <a class="wa-btn" href="https://wa.me/526863072250?text=Hola%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5z"/><path d="M9 8.5c0 3.6 2.9 6.5 6.5 6.5l1-1.5-2-1-1 .8a4.5 4.5 0 0 1-2.8-2.8l.8-1-1-2z"/></svg>
+      Pedir por WhatsApp
+    </a>
+    <span class="tel">o llámanos al <a href="tel:+526863072250">686 307 2250</a></span>
   </section>
 
   <footer class="reveal">
