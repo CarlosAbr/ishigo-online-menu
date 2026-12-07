@@ -31,17 +31,7 @@
     --pattern-op:.5;
     --legend-temp:#fff;
   }
-  /* Modo oscuro: sigue al sistema o al tema elegido en el visor */
-  @media (prefers-color-scheme:dark){
-    :root:not([data-theme=light]){
-      --honey:#FF5A1F;--honey-soft:rgba(255,90,31,.16);
-      --iced:#2EB8F2;--iced-soft:rgba(46,184,242,.16);
-      --roast:#EDE6E0;--cream:#14110F;--card:#1F1A17;
-      --line:rgba(237,230,224,.12);--nav-bg:rgba(20,17,15,.95);
-      --on-ink:#14110F;--tag:rgba(237,230,224,.08);--shadow:rgba(0,0,0,.6);
-      --pattern-op:.18;--legend-temp:#1F1A17;
-    }
-  }
+  /* Modo oscuro: solo si el cliente lo elige con el cartucho */
   :root[data-theme=dark]{
     --honey:#FF5A1F;--honey-soft:rgba(255,90,31,.16);
     --iced:#2EB8F2;--iced-soft:rgba(46,184,242,.16);
@@ -50,14 +40,10 @@
     --on-ink:#14110F;--tag:rgba(237,230,224,.08);--shadow:rgba(0,0,0,.6);
     --pattern-op:.18;--legend-temp:#1F1A17;
   }
-  :root{color-scheme:light dark}
+  :root{color-scheme:light}
   :root[data-theme=light]{color-scheme:light}
   :root[data-theme=dark]{color-scheme:dark}
   .logo-dark{display:none!important}
-  @media (prefers-color-scheme:dark){
-    :root:not([data-theme=light]) .logo-light{display:none!important}
-    :root:not([data-theme=light]) .logo-dark{display:block!important}
-  }
   :root[data-theme=dark] .logo-light{display:none!important}
   :root[data-theme=dark] .logo-dark{display:block!important}
   *{box-sizing:border-box;margin:0;padding:0}
@@ -347,20 +333,18 @@
 </main>
 
 <script>
-  // Cartucho claro / oscuro (recuerda la elección; si no hay, sigue al celular)
+  // Cartucho claro / oscuro: claro por defecto, recuerda si el cliente eligió oscuro
   {
     const root = document.documentElement, tg = document.querySelector('.theme-toggle');
-    const mq = matchMedia('(prefers-color-scheme: dark)');
     let saved = null; try { saved = localStorage.getItem('ishigo-theme'); } catch (e) {}
     const apply = t => {
-      const dark = t ? t === 'dark' : mq.matches;
-      if (t) root.dataset.theme = t;
+      const dark = t === 'dark';
+      root.dataset.theme = dark ? 'dark' : 'light';
       root.classList.toggle('is-dark', dark);
       tg.setAttribute('aria-checked', dark);
       tg.setAttribute('aria-label', dark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
     };
-    apply(saved || root.dataset.theme);
-    mq.addEventListener('change', () => { if (!root.dataset.theme) apply(null); });
+    apply(saved === 'dark' ? 'dark' : 'light');
     tg.addEventListener('click', () => {
       const next = root.classList.contains('is-dark') ? 'light' : 'dark';
       try { localStorage.setItem('ishigo-theme', next); } catch (e) {}
